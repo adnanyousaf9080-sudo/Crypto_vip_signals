@@ -1,0 +1,66 @@
+import 'dart:math';
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const CryptoApp());
+}
+
+class CryptoApp extends StatelessWidget {
+  const CryptoApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Crypto Signals',
+      theme: ThemeData(primarySwatch: Colors.blue),
+      home: const SignalScreen(),
+    );
+  }
+}
+
+class SignalScreen extends StatefulWidget {
+  const SignalScreen({super.key});
+
+  @override
+  State<SignalScreen> createState() => _SignalScreenState();
+}
+
+class _SignalScreenState extends State<SignalScreen> {
+  String _signal = "Tap button to get signal";
+
+  Future<void> _generateSignal() async {
+    await Future.delayed(const Duration(seconds: 1));
+    final rand = Random().nextInt(100);
+    setState(() {
+      if (rand % 2 == 0) {
+        _signal = "📈 BUY Signal";
+      } else {
+        _signal = "📉 SELL Signal";
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text("Crypto Signals")),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              _signal,
+              style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 20),
+            ElevatedButton(
+              onPressed: _generateSignal,
+              child: const Text("Get Signal"),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
