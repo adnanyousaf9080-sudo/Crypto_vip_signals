@@ -1,0 +1,14 @@
+name: crypto_signals
+description: A simple crypto signals app
+publish_to: "none"
+version: 1.0.0
+
+environment:
+  sdk: '>=2.18.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
